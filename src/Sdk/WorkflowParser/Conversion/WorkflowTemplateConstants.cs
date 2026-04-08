@@ -64,6 +64,10 @@ namespace GitHub.Actions.WorkflowParser.Conversion
         public const String Options = "options";
         public const String Entrypoint = "entrypoint";
         public const String Command = "command";
+        public const String HealthCheckCmd = "healthcheck-cmd";
+        public const String HealthCheckInterval = "healthcheck-interval";
+        public const String HealthCheckTimeout = "healthcheck-timeout";
+        public const String HealthCheckRetries = "healthcheck-retries";
         public const String Org = "org";
         public const String Organization = "organization";
         public const String Outputs = "outputs";

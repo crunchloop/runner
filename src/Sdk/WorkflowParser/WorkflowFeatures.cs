@@ -56,6 +56,13 @@ namespace GitHub.Actions.WorkflowParser
         public bool AllowServiceContainerCommand { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether service containers may specify healthcheck configuration.
+        /// Used during parsing and evaluation.
+        /// </summary>
+        [DataMember(EmitDefaultValue = false)]
+        public bool AllowServiceContainerHealthcheck { get; set; }
+
+        /// <summary>
         /// Gets the default workflow features.
         /// </summary>
         public static WorkflowFeatures GetDefaults()
@@ -68,6 +75,7 @@ namespace GitHub.Actions.WorkflowParser
                 StrictJsonParsing = false,  // Default to false since this is temporary for telemetry purposes only
                 AllowModelsPermission = false, // Default to false since we want this to be disabled for all non-production environments
                 AllowServiceContainerCommand = false, // Default to false since this feature is gated by actions_service_container_command
+                AllowServiceContainerHealthcheck = false, // Default to false since this feature is gated by actions_service_container_healthcheck
             };
         }
 

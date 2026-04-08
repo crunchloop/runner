@@ -238,7 +238,8 @@ namespace GitHub.DistributedTask.Pipelines.ObjectTemplating
             TemplateContext context,
             TemplateToken value,
             bool allowExpressions = false,
-            bool allowServiceContainerCommand = false)
+            bool allowServiceContainerCommand = false,
+            bool allowServiceContainerHealthcheck = false)
         {
             var result = new JobContainer();
             if (allowExpressions && value.Traverse().Any(x => x is ExpressionToken))
@@ -297,6 +298,38 @@ namespace GitHub.DistributedTask.Pipelines.ObjectTemplating
                             }
                             result.Command = containerPropertyPair.Value.AssertString($"{PipelineTemplateConstants.Container} {propertyName}").Value;
                             break;
+                        case PipelineTemplateConstants.HealthCheckCmd:
+                            if (!allowServiceContainerHealthcheck)
+                            {
+                                context.Error(containerPropertyPair.Key, $"The key '{PipelineTemplateConstants.HealthCheckCmd}' is not allowed");
+                                break;
+                            }
+                            result.HealthCheckCmd = containerPropertyPair.Value.AssertString($"{PipelineTemplateConstants.Container} {propertyName}").Value;
+                            break;
+                        case PipelineTemplateConstants.HealthCheckInterval:
+                            if (!allowServiceContainerHealthcheck)
+                            {
+                                context.Error(containerPropertyPair.Key, $"The key '{PipelineTemplateConstants.HealthCheckInterval}' is not allowed");
+                                break;
+                            }
+                            result.HealthCheckInterval = containerPropertyPair.Value.AssertString($"{PipelineTemplateConstants.Container} {propertyName}").Value;
+                            break;
+                        case PipelineTemplateConstants.HealthCheckTimeout:
+                            if (!allowServiceContainerHealthcheck)
+                            {
+                                context.Error(containerPropertyPair.Key, $"The key '{PipelineTemplateConstants.HealthCheckTimeout}' is not allowed");
+                                break;
+                            }
+                            result.HealthCheckTimeout = containerPropertyPair.Value.AssertString($"{PipelineTemplateConstants.Container} {propertyName}").Value;
+                            break;
+                        case PipelineTemplateConstants.HealthCheckRetries:
+                            if (!allowServiceContainerHealthcheck)
+                            {
+                                context.Error(containerPropertyPair.Key, $"The key '{PipelineTemplateConstants.HealthCheckRetries}' is not allowed");
+                                break;
+                            }
+                            result.HealthCheckRetries = containerPropertyPair.Value.AssertString($"{PipelineTemplateConstants.Container} {propertyName}").Value;
+                            break;
                         case PipelineTemplateConstants.Ports:
                             var ports = containerPropertyPair.Value.AssertSequence($"{PipelineTemplateConstants.Container} {propertyName}");
                             var portList = new List<String>(ports.Count);
@@ -344,7 +377,8 @@ namespace GitHub.DistributedTask.Pipelines.ObjectTemplating
             TemplateContext context,
             TemplateToken services,
             bool allowExpressions = false,
-            bool allowServiceContainerCommand = false)
+            bool allowServiceContainerCommand = false,
+            bool allowServiceContainerHealthcheck = false)
         {
             var result = new List<KeyValuePair<String, JobContainer>>();
 
@@ -358,7 +392,7 @@ namespace GitHub.DistributedTask.Pipelines.ObjectTemplating
             foreach (var servicePair in servicesMapping)
             {
                 var networkAlias = servicePair.Key.AssertString("services key").Value;
-                var container = ConvertToJobContainer(context, servicePair.Value, allowExpressions, allowServiceContainerCommand);
+                var container = ConvertToJobContainer(context, servicePair.Value, allowExpressions, allowServiceContainerCommand, allowServiceContainerHealthcheck);
                 result.Add(new KeyValuePair<String, JobContainer>(networkAlias, container));
             }
 

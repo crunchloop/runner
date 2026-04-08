@@ -1162,6 +1162,38 @@ namespace GitHub.Actions.WorkflowParser.Conversion
                             }
                             result.Command = containerPropertyPair.Value.AssertString($"{WorkflowTemplateConstants.Container} {propertyName}").Value;
                             break;
+                        case WorkflowTemplateConstants.HealthCheckCmd:
+                            if (!context.GetFeatures().AllowServiceContainerHealthcheck)
+                            {
+                                context.Error(containerPropertyPair.Key, $"The key '{WorkflowTemplateConstants.HealthCheckCmd}' is not allowed");
+                                break;
+                            }
+                            result.HealthCheckCmd = containerPropertyPair.Value.AssertString($"{WorkflowTemplateConstants.Container} {propertyName}").Value;
+                            break;
+                        case WorkflowTemplateConstants.HealthCheckInterval:
+                            if (!context.GetFeatures().AllowServiceContainerHealthcheck)
+                            {
+                                context.Error(containerPropertyPair.Key, $"The key '{WorkflowTemplateConstants.HealthCheckInterval}' is not allowed");
+                                break;
+                            }
+                            result.HealthCheckInterval = containerPropertyPair.Value.AssertString($"{WorkflowTemplateConstants.Container} {propertyName}").Value;
+                            break;
+                        case WorkflowTemplateConstants.HealthCheckTimeout:
+                            if (!context.GetFeatures().AllowServiceContainerHealthcheck)
+                            {
+                                context.Error(containerPropertyPair.Key, $"The key '{WorkflowTemplateConstants.HealthCheckTimeout}' is not allowed");
+                                break;
+                            }
+                            result.HealthCheckTimeout = containerPropertyPair.Value.AssertString($"{WorkflowTemplateConstants.Container} {propertyName}").Value;
+                            break;
+                        case WorkflowTemplateConstants.HealthCheckRetries:
+                            if (!context.GetFeatures().AllowServiceContainerHealthcheck)
+                            {
+                                context.Error(containerPropertyPair.Key, $"The key '{WorkflowTemplateConstants.HealthCheckRetries}' is not allowed");
+                                break;
+                            }
+                            result.HealthCheckRetries = containerPropertyPair.Value.AssertString($"{WorkflowTemplateConstants.Container} {propertyName}").Value;
+                            break;
                         case WorkflowTemplateConstants.Ports:
                             var ports = containerPropertyPair.Value.AssertSequence($"{WorkflowTemplateConstants.Container} {propertyName}");
                             var portList = new List<String>(ports.Count);

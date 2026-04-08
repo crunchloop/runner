@@ -2628,6 +2628,22 @@
             "type": "string",
             "description": "Override the default CMD in the service container image."
           },
+          "healthcheck-cmd": {
+            "type": "string",
+            "description": "Override the default HEALTHCHECK command. Takes precedence over any healthcheck defined in the container image."
+          },
+          "healthcheck-interval": {
+            "type": "string",
+            "description": "Time between running the healthcheck command (e.g. 30s, 5m)."
+          },
+          "healthcheck-timeout": {
+            "type": "string",
+            "description": "Maximum time to allow one healthcheck to run (e.g. 10s, 1m)."
+          },
+          "healthcheck-retries": {
+            "type": "string",
+            "description": "Number of consecutive failures needed to report unhealthy."
+          },
           "env": "container-env",
           "ports": {
             "type": "sequence-of-non-empty-string",

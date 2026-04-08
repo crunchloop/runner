@@ -25,6 +25,7 @@ namespace GitHub.Runner.Worker
             IHostContext hostContext,
             IExecutionContext context,
             bool allowServiceContainerCommand,
+            bool allowServiceContainerHealthcheck,
             ObjectTemplating.ITraceWriter traceWriter = null)
         {
             ArgUtil.NotNull(hostContext, nameof(hostContext));
@@ -43,12 +44,14 @@ namespace GitHub.Runner.Worker
             {
                 MaxErrorMessageLength = int.MaxValue, // Don't truncate error messages otherwise we might not scrub secrets correctly
                 AllowServiceContainerCommand = allowServiceContainerCommand,
+                AllowServiceContainerHealthcheck = allowServiceContainerHealthcheck,
             };
 
             // New evaluator
             var newTraceWriter = new GitHub.Actions.WorkflowParser.ObjectTemplating.EmptyTraceWriter();
             var features = WorkflowFeatures.GetDefaults();
             features.AllowServiceContainerCommand = allowServiceContainerCommand;
+            features.AllowServiceContainerHealthcheck = allowServiceContainerHealthcheck;
             _newEvaluator = new WorkflowTemplateEvaluator(newTraceWriter, context.Global.FileTable, features)
             {
                 MaxErrorMessageLength = int.MaxValue, // Don't truncate error messages otherwise we might not scrub secrets correctly
@@ -419,6 +422,30 @@ namespace GitHub.Runner.Worker
             if (!string.Equals(legacyResult.Command, newResult.Command, StringComparison.Ordinal))
             {
                 _trace.Info($"CompareJobContainer mismatch - Command differs (legacy='{legacyResult.Command}', new='{newResult.Command}')");
+                return false;
+            }
+
+            if (!string.Equals(legacyResult.HealthCheckCmd, newResult.HealthCheckCmd, StringComparison.Ordinal))
+            {
+                _trace.Info($"CompareJobContainer mismatch - HealthCheckCmd differs (legacy='{legacyResult.HealthCheckCmd}', new='{newResult.HealthCheckCmd}')");
+                return false;
+            }
+
+            if (!string.Equals(legacyResult.HealthCheckInterval, newResult.HealthCheckInterval, StringComparison.Ordinal))
+            {
+                _trace.Info($"CompareJobContainer mismatch - HealthCheckInterval differs (legacy='{legacyResult.HealthCheckInterval}', new='{newResult.HealthCheckInterval}')");
+                return false;
+            }
+
+            if (!string.Equals(legacyResult.HealthCheckTimeout, newResult.HealthCheckTimeout, StringComparison.Ordinal))
+            {
+                _trace.Info($"CompareJobContainer mismatch - HealthCheckTimeout differs (legacy='{legacyResult.HealthCheckTimeout}', new='{newResult.HealthCheckTimeout}')");
+                return false;
+            }
+
+            if (!string.Equals(legacyResult.HealthCheckRetries, newResult.HealthCheckRetries, StringComparison.Ordinal))
+            {
+                _trace.Info($"CompareJobContainer mismatch - HealthCheckRetries differs (legacy='{legacyResult.HealthCheckRetries}', new='{newResult.HealthCheckRetries}')");
                 return false;
             }
 

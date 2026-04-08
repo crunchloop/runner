@@ -53,6 +53,8 @@ namespace GitHub.DistributedTask.Pipelines.ObjectTemplating
 
         public bool AllowServiceContainerCommand { get; set; }
 
+        public bool AllowServiceContainerHealthcheck { get; set; }
+
         public Boolean EvaluateStepContinueOnError(
             TemplateToken token,
             DictionaryContextData contextData,
@@ -359,7 +361,7 @@ namespace GitHub.DistributedTask.Pipelines.ObjectTemplating
                 {
                     token = TemplateEvaluator.Evaluate(context, PipelineTemplateConstants.Services, token, 0, null, omitHeader: true);
                     context.Errors.Check();
-                    result = PipelineTemplateConverter.ConvertToJobServiceContainers(context, token, allowServiceContainerCommand: AllowServiceContainerCommand);
+                    result = PipelineTemplateConverter.ConvertToJobServiceContainers(context, token, allowServiceContainerCommand: AllowServiceContainerCommand, allowServiceContainerHealthcheck: AllowServiceContainerHealthcheck);
                 }
                 catch (Exception ex) when (!(ex is TemplateValidationException))
                 {

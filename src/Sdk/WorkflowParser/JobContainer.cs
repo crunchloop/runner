@@ -54,6 +54,42 @@ namespace GitHub.Actions.WorkflowParser
         }
 
         /// <summary>
+        /// Gets or sets the healthcheck command to run.
+        /// </summary>
+        public String HealthCheckCmd
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// Gets or sets the healthcheck interval.
+        /// </summary>
+        public String HealthCheckInterval
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// Gets or sets the healthcheck timeout.
+        /// </summary>
+        public String HealthCheckTimeout
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// Gets or sets the healthcheck retries.
+        /// </summary>
+        public String HealthCheckRetries
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
         /// Gets or sets the volumes which are mounted into the container.
         /// </summary>
         public IList<String> Volumes

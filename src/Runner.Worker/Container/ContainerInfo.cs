@@ -38,6 +38,10 @@ namespace GitHub.Runner.Worker.Container
             this.ContainerCreateOptions = container.Options;
             this.ContainerEntryPoint = container.Entrypoint;
             this.ContainerEntryPointArgs = container.Command;
+            this.ContainerHealthCheckCmd = container.HealthCheckCmd;
+            this.ContainerHealthCheckInterval = container.HealthCheckInterval;
+            this.ContainerHealthCheckTimeout = container.HealthCheckTimeout;
+            this.ContainerHealthCheckRetries = container.HealthCheckRetries;
             _environmentVariables = container.Environment;
             this.IsJobContainer = isJobContainer;
             this.ContainerNetworkAlias = networkAlias;
@@ -85,6 +89,10 @@ namespace GitHub.Runner.Worker.Container
         public string ContainerName { get; set; }
         public string ContainerEntryPointArgs { get; set; }
         public string ContainerEntryPoint { get; set; }
+        public string ContainerHealthCheckCmd { get; set; }
+        public string ContainerHealthCheckInterval { get; set; }
+        public string ContainerHealthCheckTimeout { get; set; }
+        public string ContainerHealthCheckRetries { get; set; }
         public string ContainerWorkDirectory { get; set; }
         public string ContainerCreateOptions { get; private set; }
         public string ContainerRuntimePath { get; set; }

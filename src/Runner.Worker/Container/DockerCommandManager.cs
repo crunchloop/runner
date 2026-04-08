@@ -176,6 +176,22 @@ namespace GitHub.Runner.Worker.Container
             {
                 dockerOptions.Add($"--entrypoint \"{container.ContainerEntryPoint}\"");
             }
+            if (!string.IsNullOrEmpty(container.ContainerHealthCheckCmd))
+            {
+                dockerOptions.Add($"--health-cmd \"{container.ContainerHealthCheckCmd}\"");
+                if (!string.IsNullOrEmpty(container.ContainerHealthCheckInterval))
+                {
+                    dockerOptions.Add($"--health-interval {container.ContainerHealthCheckInterval}");
+                }
+                if (!string.IsNullOrEmpty(container.ContainerHealthCheckTimeout))
+                {
+                    dockerOptions.Add($"--health-timeout {container.ContainerHealthCheckTimeout}");
+                }
+                if (!string.IsNullOrEmpty(container.ContainerHealthCheckRetries))
+                {
+                    dockerOptions.Add($"--health-retries {container.ContainerHealthCheckRetries}");
+                }
+            }
             // IMAGE
             dockerOptions.Add($"{container.ContainerImage}");
 
